@@ -1,124 +1,165 @@
 connectors:
   J1_IN:
-    type: Amass XT30(2+2)-M
+    type: Amass XT30PB(2+2)-M
     pinlabels: [PWR+, PWR-, CAN_H, CAN_L]
+    image:
+      src: ../connector_images/Amass_XT30PB-2x2-M_N.png
+      height: 120
+      fixedsize: false
   J2_OUT_A:
-    type: Amass XT30(2+2)-F
+    type: Amass XT30U(2+2)-F
     pinlabels: [PWR+, PWR-, CAN_H, CAN_L]
+    image:
+      src: ../connector_images/Amass_XT30-2x2-F_N.png
+      height: 120
+      fixedsize: false
   J3_OUT_B:
-    type: Amass XT30(2+2)-F
+    type: Amass XT30U(2+2)-F
     pinlabels: [PWR+, PWR-, CAN_H, CAN_L]
+    image:
+      src: ../connector_images/Amass_XT30-2x2-F_N.png
+      height: 120
+      fixedsize: false
 
+  # Hilfs-Knoten: aus der BOM raus, im Graph so unauffällig wie möglich
   SP_PWR_POS_A:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_PWR_POS_B:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_PWR_NEG_A:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_PWR_NEG_B:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_CAN_H_A:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_CAN_H_B:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_CAN_L_A:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
   SP_CAN_L_B:
     style: simple
-    type: Splice
+    type: " "
+    show_name: false
+    ignore_in_bom: true
 
 cables:
-  W_MAIN:
+  W_MAIN_PWR:
     gauge: 0.75 mm2
     length: 0.025
-    colors: [RD, BK, YE, GN]
-  W_BRANCH_A:
+    colors: [RD, BK]
+  W_MAIN_CAN:
+    gauge: 0.25 mm2
+    length: 0.025
+    colors: [WH, GY]
+
+  W_BRANCH_A_PWR:
     gauge: 0.75 mm2
     length: 0.025
-    colors: [RD, BK, YE, GN]
-  W_BRANCH_B:
+    colors: [RD, BK]
+  W_BRANCH_A_CAN:
+    gauge: 0.25 mm2
+    length: 0.025
+    colors: [WH, GY]
+
+  W_BRANCH_B_PWR:
     gauge: 0.75 mm2
     length: 0.025
-    colors: [RD, BK, YE, GN]
+    colors: [RD, BK]
+  W_BRANCH_B_CAN:
+    gauge: 0.25 mm2
+    length: 0.025
+    colors: [WH, GY]
 
 connections:
-  # Hauptstrang -> Zweig A (über Spleiß-Knoten)
+  # Zweig A - PWR
   -
     - J1_IN: [1]
-    - W_MAIN: [1]
+    - W_MAIN_PWR: [1]
     - SP_PWR_POS_A: [1]
   -
     - SP_PWR_POS_A: [1]
-    - W_BRANCH_A: [1]
+    - W_BRANCH_A_PWR: [1]
     - J2_OUT_A: [1]
-
   -
     - J1_IN: [2]
-    - W_MAIN: [2]
+    - W_MAIN_PWR: [2]
     - SP_PWR_NEG_A: [1]
   -
     - SP_PWR_NEG_A: [1]
-    - W_BRANCH_A: [2]
+    - W_BRANCH_A_PWR: [2]
     - J2_OUT_A: [2]
 
+  # Zweig A - CAN
   -
     - J1_IN: [3]
-    - W_MAIN: [3]
+    - W_MAIN_CAN: [1]
     - SP_CAN_H_A: [1]
   -
     - SP_CAN_H_A: [1]
-    - W_BRANCH_A: [3]
+    - W_BRANCH_A_CAN: [1]
     - J2_OUT_A: [3]
-
   -
     - J1_IN: [4]
-    - W_MAIN: [4]
+    - W_MAIN_CAN: [2]
     - SP_CAN_L_A: [1]
   -
     - SP_CAN_L_A: [1]
-    - W_BRANCH_A: [4]
+    - W_BRANCH_A_CAN: [2]
     - J2_OUT_A: [4]
 
-  # Hauptstrang -> Zweig B (über zweite Spleiß-Knoten)
+  # Zweig B - PWR
   -
     - J1_IN: [1]
-    - W_MAIN: [1]
+    - W_MAIN_PWR: [1]
     - SP_PWR_POS_B: [1]
   -
     - SP_PWR_POS_B: [1]
-    - W_BRANCH_B: [1]
+    - W_BRANCH_B_PWR: [1]
     - J3_OUT_B: [1]
-
   -
     - J1_IN: [2]
-    - W_MAIN: [2]
+    - W_MAIN_PWR: [2]
     - SP_PWR_NEG_B: [1]
   -
     - SP_PWR_NEG_B: [1]
-    - W_BRANCH_B: [2]
+    - W_BRANCH_B_PWR: [2]
     - J3_OUT_B: [2]
 
+  # Zweig B - CAN
   -
     - J1_IN: [3]
-    - W_MAIN: [3]
+    - W_MAIN_CAN: [1]
     - SP_CAN_H_B: [1]
   -
     - SP_CAN_H_B: [1]
-    - W_BRANCH_B: [3]
+    - W_BRANCH_B_CAN: [1]
     - J3_OUT_B: [3]
-
   -
     - J1_IN: [4]
-    - W_MAIN: [4]
+    - W_MAIN_CAN: [2]
     - SP_CAN_L_B: [1]
   -
     - SP_CAN_L_B: [1]
-    - W_BRANCH_B: [4]
+    - W_BRANCH_B_CAN: [2]
     - J3_OUT_B: [4]

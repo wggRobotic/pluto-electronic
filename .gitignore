@@ -1,0 +1,6 @@
+.vscode/
+harnesses/**/*.svg
+harnesses/**/*.bom.tsv
+harnesses/**/*.png
+harnesses/**/*.html
+
