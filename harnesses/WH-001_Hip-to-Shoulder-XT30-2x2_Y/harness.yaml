@@ -72,6 +72,7 @@ cables:
     gauge: 0.25 mm2
     length: 0.025
     colors: [WH, GY]
+    notes: Twisted pair (CAN_H / CAN_L)
 
   W_BRANCH_A_PWR:
     gauge: 0.75 mm2
@@ -81,6 +82,7 @@ cables:
     gauge: 0.25 mm2
     length: 0.025
     colors: [WH, GY]
+    notes: Twisted pair (CAN_H / CAN_L)
 
   W_BRANCH_B_PWR:
     gauge: 0.75 mm2
@@ -90,6 +92,7 @@ cables:
     gauge: 0.25 mm2
     length: 0.025
     colors: [WH, GY]
+    notes: Twisted pair (CAN_H / CAN_L)
 
 connections:
   # Zweig A - PWR
